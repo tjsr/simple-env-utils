@@ -43,10 +43,10 @@ jobs:
       if: github.ref == 'refs/heads/release/simple-env-utils-0.1.11' || github.head_ref == 'release/simple-env-utils-0.1.11'
       run: node scripts/publish-approved-release.mjs --check
 
-    - run: npm ci
+    - run: npm ci --strict-peer-deps
 
     - name: Verify configured TypeScript version
-      run: test "$(npx tsc --version)" = "Version ${{ vars.TYPESCRIPT_VERSION }}"
+      run: test "$(node node_modules/typescript-compiler/bin/tsc --version)" = "Version ${{ vars.TYPESCRIPT_VERSION }}"
 
     - run: npm run test
     - run: npm run build

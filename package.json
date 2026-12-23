@@ -24,9 +24,9 @@
     }
   },
   "scripts": {
-    "build": "rimraf dist && tsc",
-    "build:dev": "linkteam -i && tsc -w",
-    "build:dist": "rimraf dist && tsc -p tsconfig.publish.json && tsc -p tsconfig.cjs.json && node scripts/rewrite-dts-imports.cjs dist && node scripts/finalize-cjs-declarations.cjs",
+    "build": "rimraf dist && node node_modules/typescript-compiler/bin/tsc",
+    "build:dev": "linkteam -i && node node_modules/typescript-compiler/bin/tsc -w",
+    "build:dist": "rimraf dist && node node_modules/typescript/bin/tsc -p tsconfig.publish.json && node node_modules/typescript/bin/tsc -p tsconfig.cjs.json && node scripts/rewrite-dts-imports.cjs dist && node scripts/finalize-cjs-declarations.cjs",
     "check": "npx npm-check",
     "clean": "rimraf build dist coverage",
     "clean:all": "rimraf build dist coverage node_modules",
@@ -80,7 +80,8 @@
     "rewrite-cjs-esm-paths": "^1.0.3",
     "rimraf": "^6.1.5",
     "ts-node": "^10.9.2",
-    "typescript": "^7.0.2",
+    "typescript": "^6.0.3",
+    "typescript-compiler": "npm:typescript@7.0.2",
     "vitest": "^5.0.2"
   },
   "dependencies": {
