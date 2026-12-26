@@ -80,7 +80,7 @@
     "rewrite-cjs-esm-paths": "^1.0.3",
     "rimraf": "^6.1.5",
     "ts-node": "^10.9.2",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "vitest": "^5.0.2"
   },
   "dependencies": {
